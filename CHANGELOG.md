@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-05-13
+
+### Added
+- `skills/using-ssep/SKILL.md` — sentinel skill mirroring `superpowers:using-superpowers`. Establishes the four-skill matrix evaluation as the first action at every task entry, before file reads, clarifying questions, or implementation. Documents:
+  - The matrix by workflow phase (Figma+planning → spec-review; Figma+impl → fidelity; impl+PR → completeness; deploy → integration; multi-phase → chain all)
+  - Six red-flag skip rationalizations observed in real sessions, each mapped to the required skill invocation
+  - A real-session retrospective where all four skills should have fired but were each skipped under "task looks small" reasoning, with the net cost (re-work PR, multiple staging deploys, human-found issues)
+  - Composition rules with `superpowers` skills so both plugins compose without overlap
+- `CLAUDE.md` — new "Real-session retrospective" subsection embedded under Trigger discipline. The same case study is referenced by `using-ssep` so the pattern is exposed at the next session entry.
+
+### Why
+v0.1.3 → v0.2.1 sharpened each skill's description and added anti-skip clauses, but the dominant failure mode in real sessions turned out to be **the matrix never getting evaluated at task entry**, not weak per-skill descriptions. The agent reads the descriptions only when it has already decided which skill to consider — by which point "task looks small, just do it" has often won. v0.3.0 adds a sentinel that forces matrix evaluation before any other action, applying the exact pattern `superpowers:using-superpowers` uses to enforce generic skill discipline.
+
 ## [0.2.1] — 2026-04-28
 
 ### Changed

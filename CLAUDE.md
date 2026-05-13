@@ -11,7 +11,7 @@ This directory is a Claude Code plugin providing four specialized SE skills (spe
 
 ## Trigger discipline
 
-These skills are most often *skipped* not because the trigger keywords are unclear but because the task looks small in the moment. The descriptions in v0.2.1+ explicitly push back against this rationalization, but contributors editing descriptions or references should preserve and extend the pattern.
+These skills are most often *skipped* not because the trigger keywords are unclear but because **the agent never evaluated the matrix at task entry**. v0.3.0 added `using-ssep` as a sentinel skill (mirroring `superpowers:using-superpowers`) so the matrix evaluation happens before any other action. Contributors editing descriptions or references should preserve and extend this pattern.
 
 Real-session skip rationalizations and the right move:
 
@@ -25,6 +25,17 @@ Real-session skip rationalizations and the right move:
 Each skill's `## When NOT to use` section defines the *only* legitimate skip cases. If the situation isn't there, invoke the skill — the skill itself decides scope (full audit vs quick check) faster than the caller can rationalize a skip.
 
 When editing skill descriptions, keep one explicit "Triggers even when ..." clause per description that names the dominant rationalization. That clause is what makes the skill harder to skip in agentic sessions where the model is biased toward "looks fast, just do it."
+
+### Real-session retrospective (added in v0.3.0)
+
+A documented session where all four skills should have fired but were each skipped under "task looks small" reasoning — used as the canonical case study in `using-ssep` and as a reference for future description sharpening:
+
+1. **Figma URL shared with implementation request** → `reviewing-spec-and-policy` skipped. PRD v4 → v5 column-ordering gap (between PRD and Figma) only surfaced mid-implementation.
+2. **Implementation completed, screenshots taken** → `reviewing-design-fidelity` skipped. Figma was fetched for "context" via `get_design_context` text extraction but no structured side-by-side comparison was run. Visual gaps (table-look vs plain grid, single-card section grouping, section titles, wide-row vs split layout) surfaced **after merge** when the human reviewer pointed them out. A re-work PR was required.
+3. **PR ready** → `improving-feature-completeness` skipped. Edge cases (raw enum integer rendered as UI label when the corresponding i18n key map already existed in a sibling list screen) were not surfaced until human visual verification.
+4. **staging deploy verified manually with Playwright** → `running-integration-tests` skipped. Playwright was used ad-hoc but no codified regression test was added; the manual session became the only artifact.
+
+Net cost of all four skips: a re-work PR cycle, multiple staging deploys, and the human discovering issues that the matrix would have caught in minutes. This retrospective is embedded verbatim in `skills/using-ssep/SKILL.md` so the sentinel skill exposes the pattern at the next session entry.
 
 ## Verifying changes
 
